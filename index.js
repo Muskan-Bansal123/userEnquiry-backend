@@ -8,9 +8,13 @@ let app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:5173", // your frontend URL
+    origin: [
+      "http://localhost:5173",
+      "https://userenquiry-frontend-4.onrender.com",
+    ],
   })
 );
+
 app.use(express.json());
 app.use("/api/website/enquiry", enquiryRoutes);
 
